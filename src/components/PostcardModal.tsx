@@ -30,11 +30,19 @@ export default function PostcardModal({
 }: PostcardModalProps) {
   useEffect(() => {
     if (!member) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [member, onClose]);
 
   if (!member) return null;
@@ -53,7 +61,6 @@ export default function PostcardModal({
       role="dialog"
       aria-modal="true"
       aria-label={`${member.name} postcard`}
-      onClick={onClose}
     >
       <div className="postcard-modal" onClick={(e) => e.stopPropagation()}>
         <button
