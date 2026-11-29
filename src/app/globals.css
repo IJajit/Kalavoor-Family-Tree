@@ -743,6 +743,98 @@ body {
 }
 
 @media (max-width: 720px) {
+  /* Prevent mobile address-bar resize glitch & keep water/palms cleanly framed at bottom */
+  .alleppey-backdrop {
+    height: 100lvh;
+    background-color: var(--paper-bg);
+    background-size: 165% auto;
+    background-position: center bottom;
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .page-shell {
+    padding: 0.5rem 1rem 5rem;
+  }
+
+  /* Family Branches / Section header: title on one line, meta below */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .section-title {
+    font-size: 1.65rem;
+    white-space: nowrap;
+  }
+
+  .section-meta {
+    font-size: 1.05rem;
+  }
+
+  /* Roots & Couples: always side-by-side on mobile */
+  .roots-stage {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0.75rem 0 1.25rem;
+  }
+
+  .couple-pair {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    padding: 0.55rem 0.55rem;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .roots-connector,
+  .couple-amp {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .polaroid {
+    width: 148px;
+    padding: 0.48rem 0.48rem 0.75rem;
+    gap: 0.45rem;
+  }
+
+  .roots-stage .polaroid,
+  .couple-pair .polaroid {
+    width: calc(50% - 0.85rem);
+    min-width: 120px;
+    max-width: 152px;
+  }
+
+  .polaroid-initials {
+    font-size: 1.65rem;
+  }
+
+  .polaroid-name {
+    font-size: 1.04rem;
+  }
+
+  .polaroid-rel {
+    font-size: 0.65rem;
+  }
+
+  /* Branch Generation headers: fit on one line */
+  .gen-label {
+    font-size: 0.96rem;
+    padding: 0.2rem 0.65rem;
+    white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Center cards on Search & Branch grids */
+  .polaroid-grid {
+    justify-content: center;
+    gap: 1.15rem 0.9rem;
+  }
+
   .postcard-modal {
     grid-template-columns: 1fr;
     padding: 1.4rem;
@@ -763,9 +855,5 @@ body {
     border-top: 1px dashed var(--border-soft);
     padding-left: 0;
     padding-top: 1.25rem;
-  }
-
-  .polaroid {
-    width: 154px;
   }
 }
