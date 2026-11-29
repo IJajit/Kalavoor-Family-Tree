@@ -204,7 +204,7 @@ export default function FamilyTreeApp({
               <p className="hero-eyebrow">a family memory</p>
               <h1 className="hero-title">{title}</h1>
               <p className="hero-subtitle">
-                Select one of the main family members to open up their Polaroid album.
+                Select one of the family members to open their family branch.
               </p>
             </header>
 
@@ -452,7 +452,7 @@ export default function FamilyTreeApp({
                 No family members matched &ldquo;{searchQuery}&rdquo;. Try another name or clear the branch filter.
               </p>
             ) : (
-              <div className="polaroid-grid">
+              <div className="polaroid-grid search-grid">
                 {filteredMembers.map((member, idx) => (
                   <PolaroidCard
                     key={member.id}
