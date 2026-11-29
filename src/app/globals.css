@@ -640,8 +640,8 @@ body {
 
 .modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: 1.85rem;
+  right: 1.5rem;
   width: 34px;
   height: 34px;
   border-radius: 9999px;
@@ -881,5 +881,10 @@ body {
 
   .modal-stamp-row {
     padding-right: 0;
+  }
+
+  .modal-close {
+    top: 1rem;
+    right: 1rem;
   }
 }
