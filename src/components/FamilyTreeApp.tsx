@@ -201,10 +201,10 @@ export default function FamilyTreeApp({
         {view.mode === "home" && (
           <>
             <header className="hero">
-              <p className="hero-eyebrow">a family memory</p>
+              <p className="hero-eyebrow">The collective memories</p>
               <h1 className="hero-title">{title}</h1>
               <p className="hero-subtitle">
-                Select one of the family members to open their family branch.
+                Select one of the family members to open their branch.
               </p>
             </header>
 
