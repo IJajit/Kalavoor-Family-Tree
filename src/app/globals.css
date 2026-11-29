@@ -518,7 +518,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 1.85rem 2.25rem;
-  align-items: flex-start;
+  align-items: center;
 }
 
 /* Transparent dotted outline grouping spouses together directly on main background */
