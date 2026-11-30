@@ -1,10 +1,16 @@
-﻿import json
+﻿import csv
+import json
 import pathlib
 import re
-import openpyxl
 
-wb = openpyxl.load_workbook("updated Family Tree.xlsx", data_only=True)
-ws = wb["Family Tree"]
+with open("scripts/latest_tree.csv", "r", encoding="utf-8") as f:
+    rows = list(csv.reader(f))
+
+def cell_val(r_1idx, c_1idx):
+    if r_1idx - 1 < len(rows) and c_1idx - 1 < len(rows[r_1idx - 1]):
+        v = rows[r_1idx - 1][c_1idx - 1].strip()
+        return v if v else None
+    return None
 
 def slugify(text: str) -> str:
     s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
@@ -15,7 +21,7 @@ def clean_ws(text: str) -> str:
 
 def parse_cell(raw: str):
     text = clean_ws(raw.replace("\n", " "))
-    text = text.replace("9h/o Ra0", "(H/o Ra)")
+    text = text.replace("9h/o Ra0", "(H/o Ra)").replace("))", ")")
     parens = re.findall(r"\(([^)]+)\)", text)
     name = clean_ws(re.sub(r"\([^)]*\)", "", text))
     ordinal_match = re.search(r"(\d+(?:st|nd|rd|th)\s+(?:Daughter|Son))$", name, re.I)
@@ -25,7 +31,7 @@ def parse_cell(raw: str):
     return name, parens, text
 
 BRANCH_META = [
-    {"col": 1, "id": "nanikutty-amma", "title": "Nanikutty Amma", "subtitle": "Grand Ma Sister · Neelaganda Nivas", "stamp": "NEELAGANDA NIVAS", "accent": "#c97b63"},
+    {"col": 1, "id": "nanikutty-amma", "title": "Nanikutty Amma", "subtitle": "Grand Ma Sister", "stamp": "GRAND MA SISTER", "accent": "#c97b63"},
     {"col": 2, "id": "janaki-amma", "title": "Janaki Amma", "subtitle": "1st Daughter", "stamp": "1ST DAUGHTER", "accent": "#6d8b9c"},
     {"col": 3, "id": "saraswathi-amma", "title": "Saraswathi Amma", "subtitle": "2nd Daughter", "stamp": "2ND DAUGHTER", "accent": "#8d9b72"},
     {"col": 4, "id": "leela-amma", "title": "Leela Amma", "subtitle": "3rd Daughter", "stamp": "3RD DAUGHTER", "accent": "#b08968"},
@@ -65,11 +71,10 @@ roots = [
 all_members = list(roots)
 branches_out = []
 
-# Alias hints for nicknames/chittappan initials in Excel
 NICKNAME_ALIASES = {
     "c": "aravindaksha",      # R&C -> Radhamani & Chittappan (Aravindaksha Menon)
     "a": "rathish",           # A&R -> Ani (Rathish) & Renjitha
-    "m": "rathish",           # M&V -> Muralli (Rathish Panicker) & VijiyaLakshmi
+    "m": "rathish",           # M&V -> Murali (Rathish Panicker) & VijiyaLakshmi
     "kup": "balakrishna",     # J&Kup -> Jayashree & Balakrishna Kurup
 }
 
@@ -89,11 +94,11 @@ for meta in BRANCH_META:
         used_ids.add(uid)
         return uid
 
-    head_raw = ws.cell(4, col).value
+    head_raw = cell_val(4, col)
     head_name, head_parens, head_full = parse_cell(str(head_raw))
     head_id = make_id(head_name)
     if col == 1:
-        head_rel = "Sister of Meenakshi Amma (Ammuma) · Neelaganda Nivas"
+        head_rel = "Sister of Meenakshi Amma (Ammuma)"
     else:
         head_rel = f"{meta['subtitle']} of Rama Kurup & Meenakshi Amma"
         roots[0]["childrenIds"].append(head_id)
@@ -112,16 +117,13 @@ for meta in BRANCH_META:
     }
     branch_members.append(head)
 
-    spouse_raw = ws.cell(5, col).value
+    spouse_raw = cell_val(5, col)
     spouse_name, spouse_parens, spouse_full = parse_cell(str(spouse_raw))
     spouse_id = make_id(spouse_name)
-    spouse_rel = f"Spouse of {head_name}"
-    if any("W/o" in p for p in spouse_parens):
-        spouse_rel = f"Wife of {head_name}"
-    elif col in (1, 2, 3, 4):
+    if col in (1, 2, 3, 4):
         spouse_rel = f"Husband of {head_name}"
-    if "Valiya Chittappan" in spouse_full:
-        spouse_rel += " (Valiya Chittappan)"
+    else:
+        spouse_rel = f"Wife of {head_name}"
 
     head["spouseId"] = spouse_id
     head["spouseName"] = spouse_name
@@ -143,7 +145,7 @@ for meta in BRANCH_META:
     last_couple = head
     last_added = branch_spouse
 
-    def token_matches(cand_name: str, cand_note: str, hint: str) -> bool:
+    def token_matches(cand_name: str, hint: str) -> bool:
         h = hint.strip().lower()
         if not h:
             return False
@@ -154,8 +156,8 @@ for meta in BRANCH_META:
             return True
         return False
 
-    for r in range(7, 52):
-        val = ws.cell(r, col).value
+    for r in range(7, len(rows) + 1):
+        val = cell_val(r, col)
         if val is None:
             continue
         raw_str = str(val).strip()
@@ -168,9 +170,8 @@ for meta in BRANCH_META:
 
         is_wife = bool(re.search(r"\bW/o\b", paren_joined, re.I))
         is_husband = bool(re.search(r"\bH/o\b", paren_joined, re.I))
-        is_implicit_spouse = (col == 2 and r == 19 and name == "Parvathy")
 
-        if is_wife or is_husband or is_implicit_spouse:
+        if is_wife or is_husband:
             partner = last_added
             if partner.get("spouseId"):
                 for cand in reversed(branch_members):
@@ -178,7 +179,7 @@ for meta in BRANCH_META:
                         partner = cand
                         break
             gen = partner["generation"]
-            role = "Wife" if (is_wife or is_implicit_spouse) else "Husband"
+            role = "Wife" if is_wife else "Husband"
             rel = f"{role} of {partner['name']}"
             member = {
                 "id": pid,
@@ -219,32 +220,23 @@ for meta in BRANCH_META:
                 p2_hint = parts[1].strip().lower() if len(parts) > 1 else ""
                 for cand in reversed(branch_members):
                     cname = cand["name"].lower()
-                    cnote = cand.get("note", "").lower()
                     sp_name = (cand.get("spouseName") or "").lower()
-                    sp_note = ""
-                    if cand.get("spouseId"):
-                        for m_obj in branch_members:
-                            if m_obj["id"] == cand["spouseId"]:
-                                sp_note = m_obj.get("note", "").lower()
-                                break
                     if p2_hint:
-                        c_match = token_matches(cname, cnote, p1_hint)
-                        s_match = token_matches(sp_name, sp_note, p2_hint)
-                        c_match2 = token_matches(cname, cnote, p2_hint)
-                        s_match2 = token_matches(sp_name, sp_note, p1_hint)
+                        c_match = token_matches(cname, p1_hint)
+                        s_match = token_matches(sp_name, p2_hint)
+                        c_match2 = token_matches(cname, p2_hint)
+                        s_match2 = token_matches(sp_name, p1_hint)
                         if (c_match and s_match) or (c_match2 and s_match2):
                             matched_parent = cand
                             break
                     else:
-                        if token_matches(cname, cnote, p1_hint):
+                        if token_matches(cname, p1_hint):
                             matched_parent = cand
                             break
         elif is_daughter or is_son:
-            # e.g. 'Arsha (D/o)' directly after 'Rohit (S/o S&M)' -> belongs to last_couple (Sreekala & Manigadan Nair)
             matched_parent = last_couple
 
         if matched_parent is None:
-            # Implicit child (no parens, like Athithi, Janica, Pranav, Prithvik) -> attach to last_couple
             matched_parent = last_couple
 
         gen = matched_parent["generation"] + 1
@@ -325,9 +317,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = {json.dumps(all_members, indent=2)
 """
 
 pathlib.Path("src/data/familyData.ts").write_text(ts_content, encoding="utf-8")
-print("Regenerated src/data/familyData.ts cleanly.")
-for bid in ["nanikutty-amma", "janaki-amma"]:
-    print("===", bid, "===")
-    for m in all_members:
-        if m["branchId"] == bid:
-            print(f"G{m['generation']} | {m['name']:24s} | {m['relationship']}")
+print("Regenerated src/data/familyData.ts from latest_tree.csv.")
+for b in branches_out:
+    print(f"  {b['title']}: {b['memberCount']} members")
+print(f"Total members (incl. roots): {len(all_members)}")

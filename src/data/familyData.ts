@@ -31,8 +31,8 @@ export const FAMILY_BRANCHES: FamilyBranch[] = [
   {
     "id": "nanikutty-amma",
     "title": "Nanikutty Amma",
-    "subtitle": "Grand Ma Sister \u00b7 Neelaganda Nivas",
-    "stamp": "NEELAGANDA NIVAS",
+    "subtitle": "Grand Ma Sister",
+    "stamp": "GRAND MA SISTER",
     "accent": "#c97b63",
     "headId": "nanikutty-amma-nanikutty-amma",
     "spouseId": "nanikutty-amma-kesava-kurup",
@@ -45,7 +45,7 @@ export const FAMILY_BRANCHES: FamilyBranch[] = [
     "stamp": "1ST DAUGHTER",
     "accent": "#6d8b9c",
     "headId": "janaki-amma-janaki-amma",
-    "spouseId": "janaki-amma-padmanabh-pillai",
+    "spouseId": "janaki-amma-padmanabha-pillai",
     "memberCount": 34
   },
   {
@@ -132,7 +132,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     "id": "nanikutty-amma-nanikutty-amma",
     "name": "Nanikutty Amma",
-    "relationship": "Sister of Meenakshi Amma (Ammuma) \u00b7 Neelaganda Nivas",
+    "relationship": "Sister of Meenakshi Amma (Ammuma)",
     "generation": 2,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
@@ -142,14 +142,14 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-n-sasidharan",
       "nanikutty-amma-mini"
     ],
-    "note": "Nanikutty Amma (Grand Ma Sister) (Neelaganda Nivas)",
+    "note": "Nanikutty Amma (Grand Ma Sister)",
     "spouseId": "nanikutty-amma-kesava-kurup",
     "spouseName": "Kesava Kurup"
   },
   {
     "id": "nanikutty-amma-kesava-kurup",
     "name": "Kesava Kurup",
-    "relationship": "Husband of Nanikutty Amma (Valiya Chittappan)",
+    "relationship": "Husband of Nanikutty Amma",
     "generation": 2,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
@@ -161,7 +161,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-n-sasidharan",
       "nanikutty-amma-mini"
     ],
-    "note": "Kesava Kurup (Valiya Chittappan)"
+    "note": "Kesava Kurup (H/o Nanikutty Amma)"
   },
   {
     "id": "nanikutty-amma-sivan-kutty",
@@ -292,21 +292,21 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "nanikutty-amma-nidhi"
     ],
-    "note": "Hemanth (H/o S)"
+    "note": "Hemanth (H/o Suja)"
   },
   {
     "id": "nanikutty-amma-nidhi",
     "name": "Nidhi",
-    "relationship": "Child of Sujatha & Hemanth",
+    "relationship": "Daughter of Hemanth & Sujatha",
     "generation": 5,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
     "parentIds": [
-      "nanikutty-amma-sujatha",
-      "nanikutty-amma-hemanth"
+      "nanikutty-amma-hemanth",
+      "nanikutty-amma-sujatha"
     ],
     "childrenIds": [],
-    "note": "Nidhi"
+    "note": "Nidhi (D/o S&H)"
   },
   {
     "id": "nanikutty-amma-n-sasidharan",
@@ -320,7 +320,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-kesava-kurup"
     ],
     "childrenIds": [
-      "nanikutty-amma-kannan",
+      "nanikutty-amma-abhilash",
       "nanikutty-amma-arathi"
     ],
     "note": "N Sasidharan (S/o Nani Kutti Amma)",
@@ -338,14 +338,14 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "spouseName": "N Sasidharan",
     "parentIds": [],
     "childrenIds": [
-      "nanikutty-amma-kannan",
+      "nanikutty-amma-abhilash",
       "nanikutty-amma-arathi"
     ],
-    "note": "Maya (W/o K)"
+    "note": "Maya (W/o Sasidharan)"
   },
   {
-    "id": "nanikutty-amma-kannan",
-    "name": "Kannan",
+    "id": "nanikutty-amma-abhilash",
+    "name": "Abhilash",
     "relationship": "Son of Maya & N Sasidharan",
     "generation": 4,
     "branchId": "nanikutty-amma",
@@ -358,53 +358,53 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-athithi",
       "nanikutty-amma-janica"
     ],
-    "note": "Kannan (S/o S&M)",
+    "note": "Abhilash (S/o S&M)",
     "spouseId": "nanikutty-amma-veena",
     "spouseName": "Veena"
   },
   {
     "id": "nanikutty-amma-veena",
     "name": "Veena",
-    "relationship": "Wife of Kannan",
+    "relationship": "Wife of Abhilash",
     "generation": 4,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
-    "spouseId": "nanikutty-amma-kannan",
-    "spouseName": "Kannan",
+    "spouseId": "nanikutty-amma-abhilash",
+    "spouseName": "Abhilash",
     "parentIds": [],
     "childrenIds": [
       "nanikutty-amma-athithi",
       "nanikutty-amma-janica"
     ],
-    "note": "Veena (W/o K)"
+    "note": "Veena (W/o Abhilash)"
   },
   {
     "id": "nanikutty-amma-athithi",
     "name": "Athithi",
-    "relationship": "Child of Kannan & Veena",
+    "relationship": "Daughter of Veena & Abhilash",
     "generation": 5,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
     "parentIds": [
-      "nanikutty-amma-kannan",
-      "nanikutty-amma-veena"
+      "nanikutty-amma-veena",
+      "nanikutty-amma-abhilash"
     ],
     "childrenIds": [],
-    "note": "Athithi"
+    "note": "Athithi (D/o A&V)"
   },
   {
     "id": "nanikutty-amma-janica",
     "name": "Janica",
-    "relationship": "Child of Kannan & Veena",
+    "relationship": "Daughter of Veena & Abhilash",
     "generation": 5,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
     "parentIds": [
-      "nanikutty-amma-kannan",
-      "nanikutty-amma-veena"
+      "nanikutty-amma-veena",
+      "nanikutty-amma-abhilash"
     ],
     "childrenIds": [],
-    "note": "Janica"
+    "note": "Janica (D/o A&V)"
   },
   {
     "id": "nanikutty-amma-arathi",
@@ -439,35 +439,35 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-pranav",
       "nanikutty-amma-prithvik"
     ],
-    "note": "Prajith (H/o A)"
+    "note": "Prajith (H/o Arathi)"
   },
   {
     "id": "nanikutty-amma-pranav",
     "name": "Pranav",
-    "relationship": "Child of Arathi & Prajith",
+    "relationship": "Son of Prajith & Arathi",
     "generation": 5,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
     "parentIds": [
-      "nanikutty-amma-arathi",
-      "nanikutty-amma-prajith"
+      "nanikutty-amma-prajith",
+      "nanikutty-amma-arathi"
     ],
     "childrenIds": [],
-    "note": "Pranav"
+    "note": "Pranav (S/o A&P)"
   },
   {
     "id": "nanikutty-amma-prithvik",
     "name": "Prithvik",
-    "relationship": "Child of Arathi & Prajith",
+    "relationship": "Son of Prajith & Arathi",
     "generation": 5,
     "branchId": "nanikutty-amma",
     "branchName": "Nanikutty Amma",
     "parentIds": [
-      "nanikutty-amma-arathi",
-      "nanikutty-amma-prajith"
+      "nanikutty-amma-prajith",
+      "nanikutty-amma-arathi"
     ],
     "childrenIds": [],
-    "note": "Prithvik"
+    "note": "Prithvik (S/o A&P)"
   },
   {
     "id": "nanikutty-amma-mini",
@@ -579,8 +579,8 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-mini"
     ],
     "childrenIds": [
-      "nanikutty-amma-unni-kuttan",
-      "nanikutty-amma-rudru"
+      "nanikutty-amma-adwaith",
+      "nanikutty-amma-adwik"
     ],
     "note": "Anuja (D/o M&V)",
     "spouseId": "nanikutty-amma-rateesh",
@@ -597,14 +597,14 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "spouseName": "Anuja",
     "parentIds": [],
     "childrenIds": [
-      "nanikutty-amma-unni-kuttan",
-      "nanikutty-amma-rudru"
+      "nanikutty-amma-adwaith",
+      "nanikutty-amma-adwik"
     ],
     "note": "Rateesh (H/o Anuja)"
   },
   {
-    "id": "nanikutty-amma-unni-kuttan",
-    "name": "Unni kuttan",
+    "id": "nanikutty-amma-adwaith",
+    "name": "Adwaith",
     "relationship": "Son of Rateesh & Anuja",
     "generation": 5,
     "branchId": "nanikutty-amma",
@@ -614,11 +614,11 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-anuja"
     ],
     "childrenIds": [],
-    "note": "Unni kuttan (S/o A&R)"
+    "note": "Adwaith (S/o A&R)"
   },
   {
-    "id": "nanikutty-amma-rudru",
-    "name": "Rudru",
+    "id": "nanikutty-amma-adwik",
+    "name": "Adwik",
     "relationship": "Son of Rateesh & Anuja",
     "generation": 5,
     "branchId": "nanikutty-amma",
@@ -628,7 +628,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "nanikutty-amma-anuja"
     ],
     "childrenIds": [],
-    "note": "Rudru (S/o A&R)"
+    "note": "Adwik (S/o A&R)"
   },
   {
     "id": "janaki-amma-janaki-amma",
@@ -647,12 +647,12 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-mohanan-nair"
     ],
     "note": "Janaki Amma 1st Daughter",
-    "spouseId": "janaki-amma-padmanabh-pillai",
-    "spouseName": "Padmanabh Pillai"
+    "spouseId": "janaki-amma-padmanabha-pillai",
+    "spouseName": "Padmanabha Pillai"
   },
   {
-    "id": "janaki-amma-padmanabh-pillai",
-    "name": "Padmanabh Pillai",
+    "id": "janaki-amma-padmanabha-pillai",
+    "name": "Padmanabha Pillai",
     "relationship": "Husband of Janaki Amma",
     "generation": 2,
     "branchId": "janaki-amma",
@@ -665,18 +665,18 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-radhamani-amma",
       "janaki-amma-mohanan-nair"
     ],
-    "note": "Padmanabh Pillai"
+    "note": "Padmanabha Pillai (H/o Janaki Amma)"
   },
   {
     "id": "janaki-amma-sreedevi-amma",
     "name": "Sreedevi Amma",
-    "relationship": "Daughter of Janaki Amma & Padmanabh Pillai",
+    "relationship": "Daughter of Janaki Amma & Padmanabha Pillai",
     "generation": 3,
     "branchId": "janaki-amma",
     "branchName": "Janaki Amma",
     "parentIds": [
       "janaki-amma-janaki-amma",
-      "janaki-amma-padmanabh-pillai"
+      "janaki-amma-padmanabha-pillai"
     ],
     "childrenIds": [
       "janaki-amma-rajasree",
@@ -700,7 +700,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-rajasree",
       "janaki-amma-babu-raj"
     ],
-    "note": "Vishwanathan Nair (H/o S)"
+    "note": "Vishwanathan Nair (H/o Sreedevi)"
   },
   {
     "id": "janaki-amma-rajasree",
@@ -735,7 +735,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-neeraj",
       "janaki-amma-needhin"
     ],
-    "note": "Nanda Kumar (H/o R)"
+    "note": "Nanda Kumar (H/o Rajasree)"
   },
   {
     "id": "janaki-amma-neeraj",
@@ -827,7 +827,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "spouseName": "Needhin",
     "parentIds": [],
     "childrenIds": [],
-    "note": "Parvathy"
+    "note": "Parvathy (W/o N)"
   },
   {
     "id": "janaki-amma-babu-raj",
@@ -860,7 +860,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "janaki-amma-suraj"
     ],
-    "note": "Sudha (W/o R)"
+    "note": "Sudha (W/o Rajan)"
   },
   {
     "id": "janaki-amma-suraj",
@@ -879,13 +879,13 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     "id": "janaki-amma-radhamani-amma",
     "name": "Radhamani Amma",
-    "relationship": "Daughter of Janaki Amma & Padmanabh Pillai",
+    "relationship": "Daughter of Janaki Amma & Padmanabha Pillai",
     "generation": 3,
     "branchId": "janaki-amma",
     "branchName": "Janaki Amma",
     "parentIds": [
       "janaki-amma-janaki-amma",
-      "janaki-amma-padmanabh-pillai"
+      "janaki-amma-padmanabha-pillai"
     ],
     "childrenIds": [
       "janaki-amma-jayashree",
@@ -909,7 +909,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-jayashree",
       "janaki-amma-sreekala"
     ],
-    "note": "Aravindaksha Menon (H/o Ra)"
+    "note": "Aravindaksha Menon (H/o R)"
   },
   {
     "id": "janaki-amma-jayashree",
@@ -1040,13 +1040,13 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     "id": "janaki-amma-mohanan-nair",
     "name": "Mohanan Nair",
-    "relationship": "Son of Janaki Amma & Padmanabh Pillai",
+    "relationship": "Son of Janaki Amma & Padmanabha Pillai",
     "generation": 3,
     "branchId": "janaki-amma",
     "branchName": "Janaki Amma",
     "parentIds": [
       "janaki-amma-janaki-amma",
-      "janaki-amma-padmanabh-pillai"
+      "janaki-amma-padmanabha-pillai"
     ],
     "childrenIds": [
       "janaki-amma-deepak",
@@ -1070,7 +1070,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-deepak",
       "janaki-amma-dheeraj"
     ],
-    "note": "Usha (W/o M)"
+    "note": "Usha (W/o Mohanan)"
   },
   {
     "id": "janaki-amma-deepak",
@@ -1105,7 +1105,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "janaki-amma-tarika",
       "janaki-amma-tanish"
     ],
-    "note": "Preetha (W/o Deepu)"
+    "note": "Preetha (W/o De)"
   },
   {
     "id": "janaki-amma-tarika",
@@ -1219,7 +1219,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-pb-venunath",
       "saraswathi-amma-lekha-kumari"
     ],
-    "note": "PG Bhaskara Kurup"
+    "note": "PG Bhaskara Kurup (H/o Saraswathi Amma)"
   },
   {
     "id": "saraswathi-amma-pb-omana",
@@ -1289,7 +1289,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-gopika",
       "saraswathi-amma-devika"
     ],
-    "note": "Shiva Kumar (H/o M)"
+    "note": "Shiva Kumar (H/o Manju)"
   },
   {
     "id": "saraswathi-amma-gopika",
@@ -1350,7 +1350,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "saraswathi-amma-anjali"
     ],
-    "note": "Biju (H/o M)"
+    "note": "Biju (H/o Maya)"
   },
   {
     "id": "saraswathi-amma-anjali",
@@ -1381,7 +1381,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-rakesh",
       "saraswathi-amma-rashmi"
     ],
-    "note": "PB Raveendranath (S/O Saraswati Amma)",
+    "note": "PB Raveendranath (S/o Saraswati Amma)",
     "spouseId": "saraswathi-amma-prasanna",
     "spouseName": "Prasanna"
   },
@@ -1399,7 +1399,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-rakesh",
       "saraswathi-amma-rashmi"
     ],
-    "note": "Prasanna (W/o R)"
+    "note": "Prasanna (W/o Babu)"
   },
   {
     "id": "saraswathi-amma-rakesh",
@@ -1526,7 +1526,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-anoop",
       "saraswathi-amma-akhila"
     ],
-    "note": "PB Venunath (S/O Saraswati Amma)",
+    "note": "PB Venunath (S/o Saraswati Amma)",
     "spouseId": "saraswathi-amma-valsala",
     "spouseName": "Valsala"
   },
@@ -1655,7 +1655,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-aneesh",
       "saraswathi-amma-ajith"
     ],
-    "note": "Madhusudhanan Nair (H/o M)"
+    "note": "Madhusudhanan Nair (H/o Lekha)"
   },
   {
     "id": "saraswathi-amma-aneesh",
@@ -1690,7 +1690,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "saraswathi-amma-devansh",
       "saraswathi-amma-dhruvansh"
     ],
-    "note": "Athira (W/o Aneesh)"
+    "note": "Athira (W/o A)"
   },
   {
     "id": "saraswathi-amma-devansh",
@@ -1802,7 +1802,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "leela-amma-sreelatha-panicker",
       "leela-amma-rathish-panicker"
     ],
-    "note": "Raghava Panicker"
+    "note": "Raghava Panicker (W/o Leela Amma)"
   },
   {
     "id": "leela-amma-jayashree-kurup",
@@ -1895,7 +1895,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "leela-amma-nidhi",
       "leela-amma-nishi"
     ],
-    "note": "Rathish Panicker (Muralli) (S/o Leela Amma)",
+    "note": "Rathish Panicker (S/o Leela Amma)",
     "spouseId": "leela-amma-vijiyalakshmi",
     "spouseName": "VijiyaLakshmi"
   },
@@ -1913,7 +1913,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "leela-amma-nidhi",
       "leela-amma-nishi"
     ],
-    "note": "VijiyaLakshmi (W/o RP)"
+    "note": "VijiyaLakshmi (W/o Murali)"
   },
   {
     "id": "leela-amma-nidhi",
@@ -1970,7 +1970,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "meenakshi-amma"
     ],
     "childrenIds": [
-      "n-ramachandran-nair-r-ravichandran-nair",
+      "n-ramachandran-nair-ravichandran",
       "n-ramachandran-nair-jayachandran"
     ],
     "note": "N Ramachandran Nair 4th Son",
@@ -1988,14 +1988,14 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "spouseName": "N Ramachandran Nair",
     "parentIds": [],
     "childrenIds": [
-      "n-ramachandran-nair-r-ravichandran-nair",
+      "n-ramachandran-nair-ravichandran",
       "n-ramachandran-nair-jayachandran"
     ],
     "note": "Sakuntala (W/o NRC)"
   },
   {
-    "id": "n-ramachandran-nair-r-ravichandran-nair",
-    "name": "R Ravichandran Nair",
+    "id": "n-ramachandran-nair-ravichandran",
+    "name": "Ravichandran",
     "relationship": "Son of N Ramachandran Nair & Sakuntala",
     "generation": 3,
     "branchId": "n-ramachandran-nair",
@@ -2007,19 +2007,19 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "n-ramachandran-nair-rohit"
     ],
-    "note": "R Ravichandran Nair (S/o NRC &Sakuntala)",
+    "note": "Ravichandran (S/o NRC & Sakuntala)",
     "spouseId": "n-ramachandran-nair-rekha",
     "spouseName": "Rekha"
   },
   {
     "id": "n-ramachandran-nair-rekha",
     "name": "Rekha",
-    "relationship": "Wife of R Ravichandran Nair",
+    "relationship": "Wife of Ravichandran",
     "generation": 3,
     "branchId": "n-ramachandran-nair",
     "branchName": "N Ramachandran Nair",
-    "spouseId": "n-ramachandran-nair-r-ravichandran-nair",
-    "spouseName": "R Ravichandran Nair",
+    "spouseId": "n-ramachandran-nair-ravichandran",
+    "spouseName": "Ravichandran",
     "parentIds": [],
     "childrenIds": [
       "n-ramachandran-nair-rohit"
@@ -2029,13 +2029,13 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
   {
     "id": "n-ramachandran-nair-rohit",
     "name": "Rohit",
-    "relationship": "Son of Rekha & R Ravichandran Nair",
+    "relationship": "Son of Rekha & Ravichandran",
     "generation": 4,
     "branchId": "n-ramachandran-nair",
     "branchName": "N Ramachandran Nair",
     "parentIds": [
       "n-ramachandran-nair-rekha",
-      "n-ramachandran-nair-r-ravichandran-nair"
+      "n-ramachandran-nair-ravichandran"
     ],
     "childrenIds": [],
     "note": "Rohit (S/o R&R)"
@@ -2054,7 +2054,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "n-ramachandran-nair-adithya"
     ],
-    "note": "Jayachandran (S/o NRC &Sakuntala)",
+    "note": "Jayachandran (S/o NRC & Sakuntala)",
     "spouseId": "n-ramachandran-nair-sindhu",
     "spouseName": "Sindhu"
   },
@@ -2071,7 +2071,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "n-ramachandran-nair-adithya"
     ],
-    "note": "Sindhu (W/o J)"
+    "note": "Sindhu (W/o Jayan)"
   },
   {
     "id": "n-ramachandran-nair-adithya",
@@ -2157,7 +2157,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "radhakrishna-pillai-anjali",
       "radhakrishna-pillai-anjana"
     ],
-    "note": "Renjitha (W/o Ani)"
+    "note": "Renjitha (W/o Rathish)"
   },
   {
     "id": "radhakrishna-pillai-anjali",
@@ -2220,7 +2220,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "radhakrishna-pillai-kavya",
       "radhakrishna-pillai-hridya"
     ],
-    "note": "Rajendran (H/o I)"
+    "note": "Rajendran (H/o Indu)"
   },
   {
     "id": "radhakrishna-pillai-kavya",
@@ -2253,7 +2253,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
     "childrenIds": [
       "radhakrishna-pillai-nikitha"
     ],
-    "note": "Ajith (H/o K)"
+    "note": "Ajith (H/o Kavya)"
   },
   {
     "id": "radhakrishna-pillai-nikitha",
@@ -2316,7 +2316,7 @@ export const FAMILY_MEMBERS: FamilyMember[] = [
       "radhakrishna-pillai-govind",
       "radhakrishna-pillai-hemand"
     ],
-    "note": "Sudish (H/o J)"
+    "note": "Sudish (H/o Jyothi)"
   },
   {
     "id": "radhakrishna-pillai-govind",
